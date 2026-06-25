@@ -1,4 +1,4 @@
-import {cart, removeFromcart} from '../data/cart.js';
+import {cart, removeFromcart, updateDeliveryOption} from '../data/cart.js';
 import {products} from '../data/products.js';
 import { formalCurrency } from '../utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
@@ -7,8 +7,8 @@ import { deliveryOptions } from '../data/deliveryOption.js';
 hello();
 console.log(dayjs());
 
-
-let cartSummaryHTML='';
+function renderOrderSummary(){
+  let cartSummaryHTML='';
 const today=dayjs();
 const deliveryDate =today.add(7, 'days');
 console.log(deliveryDate.format('dddd, MMMM D'));
@@ -93,7 +93,9 @@ function deliveryOptionHTML(productId, cartItem){
     html+=
 
     
-    `<div class="delivery-option">
+    `<div class="delivery-option js-delivery-option"
+                  data-product-id="${productId}"
+                  data-delivery-option-id="${deliveryOption.id}">
                   <input type="radio"
                   ${ischecked? 'checked': ''}
                     class="delivery-option-input"
@@ -121,3 +123,14 @@ document.querySelectorAll('.js-delete').forEach((link)=>{
     container.remove();
   });
 });
+
+document.querySelectorAll('.js-delivery-option')
+.forEach((element)=>{
+  element.addEventListener('click', ()=>{
+    const {productId, deliveryOptionId}=element.dataset;
+    updateDeliveryOption(productId, deliveryOptionId);
+    renderOrderSummary();
+  });
+});
+}
+renderOrderSummary();
