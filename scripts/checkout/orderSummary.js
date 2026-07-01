@@ -4,6 +4,8 @@ import { formalCurrency } from '../../utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOption.js';
+import { renderPaymentSummary } from './paymentSummary.js';
+
 hello();
 console.log(dayjs());
 
@@ -111,6 +113,8 @@ document.querySelectorAll('.js-delete').forEach((link)=>{
     console.log(cart);
     const container=document.querySelector(`.js-cart-item-container-${productId}`);
     container.remove();
+
+    renderPaymentSummary();
   });
 });
 
@@ -120,6 +124,8 @@ document.querySelectorAll('.js-delivery-option')
     const {productId, deliveryOptionId}=element.dataset;
     updateDeliveryOption(productId, deliveryOptionId);
     renderOrderSummary();
+
+    renderPaymentSummary();
   });
 });
 }
