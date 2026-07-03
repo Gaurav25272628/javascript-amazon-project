@@ -68,8 +68,6 @@ function Cart(){
 
 const cart=Cart();
 const buisnessCart=Cart();
-console.log(cart);
-console.log(buisnessCart);
 
 cart.loadFromStorage();
 
